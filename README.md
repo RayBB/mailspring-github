@@ -8,6 +8,8 @@ reading GitHub notification emails.
 | [`github-pr-status`](plugins/github-pr-status) | Shows an icon in the thread list for GitHub pull request and issue emails: merged, closed, open, or closed as not planned. Looks the state up on the GitHub API. |
 | [`message-view-on-github-latest`](plugins/message-view-on-github-latest) | A toolbar button (and the `github:open-latest` command) that opens the link from the **newest** message in a thread. Mailspring's built-in "View on GitHub" opens the oldest. |
 
+![Thread list with status icons: merged, open, closed and not-planned](docs/thread-list.png)
+
 Tested on Mailspring 2.0.0-rc1 on macOS. Not tested on Windows or Linux.
 
 ## github-pr-status
