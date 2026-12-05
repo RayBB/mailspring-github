@@ -47,6 +47,10 @@ To remove a plugin, delete its folder.
 
 User plugins cannot `require('react')`. Take `React` from `mailspring-exports`, or the plugin silently fails to activate. Run Mailspring with `--enable-logging=stderr` to see activation errors.
 
+## Related
+
+[mailspring-thunderbird-keys](https://github.com/RayBB/mailspring-thunderbird-keys): a `keymap.json` that makes Mailspring's keyboard shortcuts follow Thunderbird's defaults, including a working `m` read/unread toggle.
+
 ## License
 
 Each plugin has its own license:
