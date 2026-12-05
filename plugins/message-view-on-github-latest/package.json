@@ -1,0 +1,13 @@
+{
+  "name": "message-view-on-github-latest",
+  "version": "0.1.0",
+  "main": "./lib/main",
+  "title": "View on GitHub (latest message)",
+  "description": "Adds a \"View On GitHub\" button for GitHub emails that opens the link from the newest message in the thread. Based on Mailspring's built-in message-view-on-github.",
+  "license": "GPL-3.0",
+  "icon": "./icon.png",
+  "isOptional": true,
+  "engines": {
+    "mailspring": "*"
+  }
+}

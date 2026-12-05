@@ -1,0 +1,10 @@
+{
+  "name": "github-pr-status",
+  "version": "0.1.0",
+  "main": "./lib/main",
+  "title": "GitHub PR status",
+  "description": "Shows a merged/closed icon in the thread list for GitHub pull request emails, by looking the PR up on the GitHub API.",
+  "license": "GPL-3.0",
+  "isOptional": true,
+  "engines": { "mailspring": "*" }
+}
