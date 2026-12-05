@@ -1,6 +1,6 @@
 "use strict";
 const { React } = require('mailspring-exports');
-const status = require('./pr-status');
+const status = require('./state');
 
 function Toggle({ label, configKey }) {
   const [on, setOn] = React.useState(status.setting(configKey));
@@ -8,7 +8,7 @@ function Toggle({ label, configKey }) {
     React.createElement('label', { style: { cursor: 'pointer' } },
       React.createElement('input', {
         type: 'checkbox', checked: on, style: { marginRight: 8 },
-        onChange: (e) => { setOn(e.target.checked); AppEnv.config.set(`github-pr-status.${configKey}`, e.target.checked); },
+        onChange: (e) => { setOn(e.target.checked); AppEnv.config.set(`github-state-icons.${configKey}`, e.target.checked); },
       }),
       label));
 }

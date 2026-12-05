@@ -1,0 +1,12 @@
+{
+  "name": "github-state-icons",
+  "version": "0.1.0",
+  "main": "./lib/main",
+  "title": "GitHub state icons",
+  "description": "Shows merged/closed/open icons in the thread list for GitHub pull request and issue emails, by looking the state up on the GitHub API.",
+  "license": "MIT",
+  "isOptional": true,
+  "engines": {
+    "mailspring": "*"
+  }
+}

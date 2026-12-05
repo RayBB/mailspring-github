@@ -3,13 +3,13 @@
 //  - merged: cached forever (persisted), never re-checked
 //  - anything else (open/closed/unknown/error): re-checked at most every 10 minutes
 const RECHECK_MS = 10 * 60 * 1000;
-const STORE_KEY = 'github-pr-status.cache.v1';
+const STORE_KEY = 'github-state-icons.cache.v1';
 const SUBJECT_RE = /\[([\w.-]+\/[\w.-]+)\].*\((PR|Issue) #(\d+)\)\s*$/;
 
 const { execFile } = require('child_process');
 const fs = require('fs');
 
-// Token comes from the gh CLI (kept in memory only), else config 'github-pr-status.token'.
+// Token comes from the gh CLI (kept in memory only), else config 'github-state-icons.token'.
 let ghToken = null;
 let tokenReady = null;
 function loadGhToken() {
@@ -58,7 +58,7 @@ function getState(key) {
 async function fetchOne(pr) {
   const headers = { Accept: 'application/vnd.github+json' };
   await tokenReady;
-  const token = ghToken || AppEnv.config.get('github-pr-status.token');
+  const token = ghToken || AppEnv.config.get('github-state-icons.token');
   if (token) headers.Authorization = `Bearer ${token}`;
   const path = pr.kind === 'PR' ? 'pulls' : 'issues';
   const res = await fetch(`https://api.github.com/repos/${pr.repo}/${path}/${pr.number}`, { headers });
@@ -111,7 +111,7 @@ function request(pr) {
 }
 
 function setting(key) {
-  const v = AppEnv.config.get(`github-pr-status.${key}`);
+  const v = AppEnv.config.get(`github-state-icons.${key}`);
   return v === undefined || v === null ? true : !!v;
 }
 

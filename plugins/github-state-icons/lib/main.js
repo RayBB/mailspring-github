@@ -1,6 +1,6 @@
 "use strict";
 const { React, ComponentRegistry, PreferencesUIStore } = require('mailspring-exports');
-const status = require('./pr-status');
+const status = require('./state');
 
 const ICONS = {
   // PRs
@@ -19,8 +19,8 @@ function PrStatusIcon({ thread }) {
   React.useEffect(() => {
     if (!pr) return;
     const off = status.subscribe((key) => { if (key === null || key === pr.key) bump(); });
-    const c1 = AppEnv.config.onDidChange('github-pr-status.showOpenPRs', bump);
-    const c2 = AppEnv.config.onDidChange('github-pr-status.showOpenIssues', bump);
+    const c1 = AppEnv.config.onDidChange('github-state-icons.showOpenPRs', bump);
+    const c2 = AppEnv.config.onDidChange('github-state-icons.showOpenIssues', bump);
     status.request(pr);
     return () => { off(); c1.dispose(); c2.dispose(); };
   }, [pr && pr.key]);
