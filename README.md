@@ -47,4 +47,7 @@ User plugins cannot `require('react')`. Take `React` from `mailspring-exports`, 
 
 ## License
 
-[GPL-3.0](LICENSE). `message-view-on-github-latest` is derived from Mailspring's GPL-3.0 code, so the whole repo uses the same license.
+Each plugin has its own license:
+
+- [`github-pr-status`](plugins/github-pr-status/LICENSE): MIT. Icons are based on [Octicons](https://github.com/primer/octicons) (MIT); see its `NOTICE`.
+- [`message-view-on-github-latest`](plugins/message-view-on-github-latest/LICENSE): GPL-3.0, because it is derived from Mailspring's GPL-3.0 `message-view-on-github` plugin.
